@@ -1,0 +1,1087 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>kotec – Wir machen Ihre Werkstatt mobil</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --graphite:#1C2023;
+    --graphite-2:#262B2F;
+    --steel:#4A5560;
+    --steel-light:#8A94A0;
+    --bg:#F3F4F2;
+    --white:#FFFFFF;
+    --orange:#FF5A1F;
+    --orange-dark:#D6480F;
+    --line:#DADDD9;
+    --line-dark:#3A4045;
+
+    --font-display: 'Oswald', sans-serif;
+    --font-body: 'Inter', sans-serif;
+    --font-mono: 'IBM Plex Mono', monospace;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+
+  html{scroll-behavior:smooth;}
+
+  body{
+    font-family:var(--font-body);
+    background:var(--bg);
+    color:var(--graphite);
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  img{max-width:100%;display:block;}
+
+  a{color:inherit;text-decoration:none;}
+
+  ul{list-style:none;}
+
+  .wrap{
+    max-width:1180px;
+    margin:0 auto;
+    padding:0 32px;
+  }
+
+  h1,h2,h3{
+    font-family:var(--font-display);
+    font-weight:600;
+    letter-spacing:0.01em;
+    line-height:1.08;
+  }
+
+  .eyebrow{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    font-family:var(--font-mono);
+    font-size:13px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--orange);
+    margin-bottom:18px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:28px;
+    height:2px;
+    background:var(--orange);
+    display:block;
+  }
+
+  /* Module bar signature element */
+  .module-bar{
+    display:flex;
+    gap:4px;
+    height:6px;
+  }
+  .module-bar span{
+    display:block;
+    height:100%;
+    background:var(--orange);
+  }
+  .module-bar span:nth-child(1){width:18%;}
+  .module-bar span:nth-child(2){width:9%; background:var(--graphite);}
+  .module-bar span:nth-child(3){width:28%;}
+  .module-bar span:nth-child(4){width:12%; background:var(--graphite);}
+  .module-bar span:nth-child(5){width:20%;}
+  .module-bar span:nth-child(6){width:7%; background:var(--graphite);}
+
+  /* ---------- HEADER ---------- */
+  header{
+    position:sticky;
+    top:0;
+    z-index:100;
+    background:rgba(243,244,242,0.92);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+
+  .header-inner{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    height:82px;
+  }
+
+  .logo{
+    display:flex;
+    align-items:center;
+    gap:14px;
+  }
+  .logo img{
+    height:34px;
+    width:auto;
+  }
+  .logo .tagline{
+    font-family:var(--font-mono);
+    font-size:10.5px;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    color:var(--steel-light);
+    border-left:1px solid var(--line-dark);
+    padding-left:14px;
+    line-height:1.4;
+    max-width:120px;
+  }
+
+  nav ul{
+    display:flex;
+    align-items:center;
+    gap:40px;
+  }
+  nav a{
+    font-size:14.5px;
+    font-weight:500;
+    color:var(--steel);
+    position:relative;
+    padding:4px 0;
+    transition:color .2s ease;
+  }
+  nav a:hover{color:var(--graphite);}
+  nav a::after{
+    content:"";
+    position:absolute;
+    left:0; bottom:-2px;
+    width:0; height:2px;
+    background:var(--orange);
+    transition:width .25s ease;
+  }
+  nav a:hover::after{width:100%;}
+
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    font-family:var(--font-body);
+    font-weight:600;
+    font-size:14px;
+    padding:13px 24px;
+    border-radius:2px;
+    cursor:pointer;
+    border:1px solid transparent;
+    transition:all .2s ease;
+    white-space:nowrap;
+  }
+  .btn-primary{
+    background:var(--orange);
+    color:var(--white);
+  }
+  .btn-primary:hover{background:var(--orange-dark);}
+  .btn-ghost{
+    background:rgba(255,255,255,0.06);
+    border-color:rgba(255,255,255,0.35);
+    color:var(--white);
+  }
+  .btn-ghost:hover{border-color:var(--orange); color:var(--orange);}
+  .btn-outline{
+    background:transparent;
+    border-color:var(--graphite);
+    color:var(--graphite);
+  }
+  .btn-outline:hover{border-color:var(--orange); color:var(--orange);}
+
+  .nav-cta{display:none;}
+  @media(min-width:860px){.nav-cta{display:inline-flex;}}
+
+  .burger{
+    display:flex;
+    background:none;border:none;cursor:pointer;
+    width:32px;height:32px;
+    flex-direction:column;
+    justify-content:center;
+    gap:6px;
+  }
+  .burger span{display:block;height:2px;background:var(--graphite);}
+  @media(min-width:860px){.burger{display:none;}}
+
+  nav{display:none;}
+  @media(min-width:860px){nav{display:block;}}
+
+  .mobile-nav{
+    display:none;
+    flex-direction:column;
+    background:var(--white);
+    border-bottom:1px solid var(--line);
+  }
+  .mobile-nav.open{display:flex;}
+  .mobile-nav a{
+    padding:16px 32px;
+    border-top:1px solid var(--line);
+    font-weight:500;
+  }
+  @media(min-width:860px){.mobile-nav{display:none !important;}}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    overflow:hidden;
+    padding:150px 0 100px;
+    color:var(--white);
+    isolation:isolate;
+  }
+  .hero-bg{
+    position:absolute;
+    inset:0;
+    z-index:-1;
+  }
+  .hero-bg img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    object-position:50% 35%;
+  }
+  .hero-bg::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:
+      linear-gradient(90deg, rgba(15,17,19,0.94) 0%, rgba(15,17,19,0.82) 42%, rgba(15,17,19,0.45) 78%, rgba(15,17,19,0.25) 100%),
+      linear-gradient(0deg, rgba(15,17,19,0.55) 0%, rgba(15,17,19,0) 40%);
+  }
+
+  .hero-content{max-width:600px;}
+
+  .hero-eyebrow{
+    font-family:var(--font-mono);
+    font-size:13px;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--orange);
+    margin-bottom:22px;
+    display:flex; align-items:center; gap:10px;
+  }
+  .hero-eyebrow::before{content:"";width:28px;height:2px;background:var(--orange);}
+
+  .hero h1{
+    font-size:clamp(38px, 5.4vw, 62px);
+    color:var(--white);
+    margin-bottom:24px;
+    text-shadow:0 2px 20px rgba(0,0,0,0.25);
+  }
+  .hero h1 em{
+    font-style:normal;
+    color:var(--orange);
+  }
+
+  .hero p{
+    font-size:17px;
+    color:#D7DBDE;
+    max-width:480px;
+    margin-bottom:38px;
+  }
+
+  .hero-actions{
+    display:flex;
+    gap:16px;
+    flex-wrap:wrap;
+    margin-bottom:52px;
+  }
+
+  .hero-stats{
+    display:flex;
+    gap:40px;
+    flex-wrap:wrap;
+    border-top:1px solid rgba(255,255,255,0.18);
+    padding-top:28px;
+  }
+  .hero-stats .stat b{color:var(--white);}
+  .hero-stats .stat span{color:#9BA3A9;}
+
+  @media(prefers-reduced-motion: reduce){
+    *{scroll-behavior:auto !important;}
+  }
+
+  /* ---------- SECTIONS ---------- */
+  section{padding:100px 0;}
+  .section-head{
+    max-width:640px;
+    margin-bottom:56px;
+  }
+  .section-head h2{
+    font-size:clamp(28px,3.6vw,42px);
+    color:var(--graphite);
+  }
+  .section-head p{
+    margin-top:18px;
+    font-size:16px;
+    color:var(--steel);
+  }
+
+  .section-dark{
+    background:var(--graphite);
+    color:var(--white);
+  }
+  .section-dark .section-head h2{color:var(--white);}
+  .section-dark .section-head p{color:#AEB6BD;}
+
+  /* reveal on scroll */
+  .reveal{
+    opacity:0;
+    transform:translateY(24px);
+    transition:opacity .6s ease, transform .6s ease;
+  }
+  .reveal.in{opacity:1; transform:translateY(0);}
+
+  /* ---------- CARD GRIDS ---------- */
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+  }
+  .section-dark .grid{
+    background:var(--line-dark);
+    border-color:var(--line-dark);
+  }
+
+  .card{
+    background:var(--white);
+    padding:36px 32px;
+    display:flex;
+    flex-direction:column;
+    gap:16px;
+    transition:background .2s ease;
+  }
+  .section-dark .card{background:var(--graphite-2);}
+
+  .card:hover{background:var(--bg);}
+  .section-dark .card:hover{background:#2E3439;}
+
+  .card-code{
+    font-family:var(--font-mono);
+    font-size:12px;
+    color:var(--orange);
+    letter-spacing:0.05em;
+  }
+
+  .card-icon{
+    width:42px; height:42px;
+    color:var(--orange);
+  }
+  .card-icon svg{width:100%;height:100%;}
+
+  .card-photo{
+    width:calc(100% + 64px);
+    margin:-36px -32px 4px;
+    aspect-ratio:4/2.7;
+    overflow:hidden;
+  }
+  .card-photo img{
+    width:100%; height:100%;
+    object-fit:cover;
+    transition:transform .5s ease;
+  }
+  .card:hover .card-photo img{transform:scale(1.05);}
+
+  .card h3{
+    font-family:var(--font-display);
+    font-weight:500;
+    font-size:19px;
+    color:var(--graphite);
+  }
+  .section-dark .card h3{color:var(--white);}
+
+  .card p{
+    font-size:14.5px;
+    color:var(--steel);
+    flex-grow:1;
+  }
+  .section-dark .card p{color:#AEB6BD;}
+
+  /* ---------- GALLERY ---------- */
+  .gallery-grid{
+    display:grid;
+    grid-template-columns:repeat(6, 1fr);
+    grid-auto-rows:120px;
+    gap:6px;
+  }
+  .gallery-grid a{
+    display:block;
+    overflow:hidden;
+    position:relative;
+    border-radius:2px;
+  }
+  .gallery-grid img{
+    width:100%; height:100%;
+    object-fit:cover;
+    transition:transform .5s ease, filter .5s ease;
+    filter:grayscale(15%);
+  }
+  .gallery-grid a:hover img{transform:scale(1.06); filter:grayscale(0%);}
+  .g1{grid-column:span 2; grid-row:span 4;}
+  .g2{grid-column:span 2; grid-row:span 2;}
+  .g3{grid-column:span 2; grid-row:span 2;}
+  .g4{grid-column:span 2; grid-row:span 2;}
+  .g5{grid-column:span 2; grid-row:span 2;}
+  .g6{grid-column:span 2; grid-row:span 4;}
+  @media(max-width:760px){
+    .gallery-grid{grid-template-columns:repeat(2,1fr); grid-auto-rows:150px;}
+    .g1,.g2,.g3,.g4,.g5,.g6{grid-column:span 1; grid-row:span 2;}
+  }
+
+  /* ---------- ABOUT / TIMELINE ---------- */
+  .about-grid{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:60px;
+  }
+  @media(min-width:900px){
+    .about-grid{grid-template-columns:0.95fr 1.05fr;}
+  }
+
+  .about-copy p{
+    color:var(--steel);
+    font-size:16px;
+    margin-bottom:18px;
+  }
+  .about-copy p:last-child{margin-bottom:0;}
+
+  .about-photo{
+    border-radius:2px;
+    overflow:hidden;
+    margin-bottom:40px;
+    aspect-ratio:4/3;
+  }
+  .about-photo img{width:100%;height:100%;object-fit:cover;}
+
+  .badge-row{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-top:28px;
+  }
+  .badge{
+    font-family:var(--font-mono);
+    font-size:12px;
+    letter-spacing:0.03em;
+    color:var(--steel);
+    border:1px solid var(--line);
+    padding:8px 14px;
+    border-radius:2px;
+    background:var(--white);
+  }
+
+  .timeline{
+    border-left:2px solid var(--line);
+    padding-left:32px;
+    display:flex;
+    flex-direction:column;
+    gap:44px;
+  }
+  .timeline-item{position:relative;}
+  .timeline-item::before{
+    content:"";
+    position:absolute;
+    left:-38px; top:4px;
+    width:12px; height:12px;
+    background:var(--orange);
+    border-radius:50%;
+    border:3px solid var(--bg);
+    box-shadow:0 0 0 2px var(--orange);
+  }
+  .timeline-year{
+    font-family:var(--font-mono);
+    font-size:14px;
+    color:var(--orange);
+    font-weight:500;
+    margin-bottom:8px;
+  }
+  .timeline-item h3{
+    font-size:19px;
+    font-weight:500;
+    margin-bottom:8px;
+    color:var(--graphite);
+  }
+  .timeline-item p{
+    font-size:15px;
+    color:var(--steel);
+  }
+
+  .stat-row{
+    display:flex;
+    gap:48px;
+    margin-top:48px;
+    flex-wrap:wrap;
+  }
+  .stat b{
+    display:block;
+    font-family:var(--font-display);
+    font-size:34px;
+    color:var(--graphite);
+  }
+  .stat span{
+    font-size:13px;
+    color:var(--steel-light);
+    font-family:var(--font-mono);
+    text-transform:uppercase;
+    letter-spacing:0.05em;
+  }
+
+  /* ---------- PROCESS ---------- */
+  .process-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(230px,1fr));
+    gap:1px;
+    background:var(--line-dark);
+    border:1px solid var(--line-dark);
+  }
+  .process-step{
+    background:var(--graphite-2);
+    padding:34px 28px;
+    position:relative;
+  }
+  .process-num{
+    font-family:var(--font-mono);
+    font-size:13px;
+    color:var(--orange);
+    margin-bottom:20px;
+    display:block;
+  }
+  .process-step h3{
+    font-family:var(--font-display);
+    font-weight:500;
+    font-size:19px;
+    color:var(--white);
+    margin-bottom:10px;
+  }
+  .process-step p{
+    font-size:14.5px;
+    color:#AEB6BD;
+  }
+
+  /* ---------- TEAM ---------- */
+  .team-row{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(220px,1fr));
+    gap:24px;
+    margin-top:40px;
+  }
+  .team-card{
+    border:1px solid var(--line);
+    background:var(--white);
+    padding:22px 24px;
+  }
+  .team-card .role{
+    font-family:var(--font-mono);
+    font-size:11.5px;
+    text-transform:uppercase;
+    letter-spacing:0.05em;
+    color:var(--orange);
+    margin-bottom:8px;
+  }
+  .team-card h3{
+    font-size:17px;
+    font-weight:500;
+    margin-bottom:6px;
+  }
+  .team-card a{
+    font-size:13.5px;
+    color:var(--steel);
+  }
+  .team-card a:hover{color:var(--orange);}
+
+  /* ---------- CONTACT ---------- */
+  .contact-wrap{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:1px;
+    background:var(--line-dark);
+    border:1px solid var(--line-dark);
+  }
+  @media(min-width:820px){
+    .contact-wrap{grid-template-columns:1fr 1fr;}
+  }
+
+  .contact-panel{
+    background:var(--graphite-2);
+    padding:52px 44px;
+  }
+  .contact-panel h3{
+    font-family:var(--font-display);
+    font-weight:500;
+    font-size:22px;
+    color:var(--white);
+    margin-bottom:28px;
+  }
+
+  .contact-line{
+    display:flex;
+    gap:16px;
+    padding:16px 0;
+    border-top:1px solid var(--line-dark);
+    align-items:flex-start;
+  }
+  .contact-line:first-of-type{border-top:none;}
+  .contact-line svg{width:20px;height:20px;flex-shrink:0;margin-top:2px;color:var(--orange);}
+  .contact-line div{color:#C7CDD2; font-size:15px;}
+  .contact-line a:hover{color:var(--orange);}
+
+  .contact-panel.cta{
+    background:var(--orange);
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    gap:20px;
+  }
+  .contact-panel.cta h3{color:var(--white);}
+  .contact-panel.cta p{color:rgba(255,255,255,0.85); font-size:15px; max-width:340px;}
+  .contact-panel.cta .btn{
+    background:var(--white);
+    color:var(--orange-dark);
+    align-self:flex-start;
+  }
+  .contact-panel.cta .btn:hover{background:var(--graphite); color:var(--white);}
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    background:var(--graphite);
+    color:#8A94A0;
+    padding:48px 0 32px;
+  }
+  .footer-top{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:space-between;
+    align-items:center;
+    gap:24px;
+    padding-bottom:32px;
+    border-bottom:1px solid var(--line-dark);
+    margin-bottom:24px;
+  }
+  .footer-logo{
+    display:flex;
+    align-items:center;
+    gap:12px;
+  }
+  .footer-logo .chip{
+    background:var(--white);
+    padding:8px 12px;
+    border-radius:2px;
+    line-height:0;
+  }
+  .footer-logo .chip img{height:22px;}
+  .footer-logo span{
+    font-family:var(--font-mono);
+    font-size:11px;
+    letter-spacing:0.05em;
+    text-transform:uppercase;
+  }
+  .footer-nav{
+    display:flex;
+    gap:28px;
+    flex-wrap:wrap;
+  }
+  .footer-nav a{font-size:14px;}
+  .footer-nav a:hover{color:var(--white);}
+  .footer-social{display:flex; gap:16px;}
+  .footer-social a{
+    width:38px;height:38px;
+    display:flex;align-items:center;justify-content:center;
+    border:1px solid var(--line-dark);
+    border-radius:50%;
+    transition:border-color .2s ease, color .2s ease;
+  }
+  .footer-social a:hover{border-color:var(--orange); color:var(--orange);}
+  .footer-social svg{width:16px;height:16px;}
+
+  .footer-bottom{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:space-between;
+    gap:12px;
+    font-size:13px;
+  }
+  .footer-bottom a:hover{color:var(--white);}
+
+  /* section id offset for sticky header */
+  section[id]{scroll-margin-top:82px;}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap header-inner">
+    <a href="#top" class="logo">
+      <img src="assets/logo.svg" alt="kotec Logo">
+      <span class="tagline">Fahrzeugeinrichtungen &amp; Service</span>
+    </a>
+
+    <nav>
+      <ul>
+        <li><a href="#leistungen">Leistungen</a></li>
+        <li><a href="#produkte">Produkte</a></li>
+        <li><a href="#referenzen">Referenzen</a></li>
+        <li><a href="#ueber-uns">Über uns</a></li>
+        <li><a href="#kontakt">Kontakt</a></li>
+      </ul>
+    </nav>
+
+    <div style="display:flex; align-items:center; gap:18px;">
+      <a href="#kontakt" class="btn btn-outline nav-cta">Kontakt aufnehmen</a>
+      <button class="burger" id="burgerBtn" aria-label="Menü öffnen">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+  <div class="mobile-nav" id="mobileNav">
+    <a href="#leistungen">Leistungen</a>
+    <a href="#produkte">Produkte</a>
+    <a href="#referenzen">Referenzen</a>
+    <a href="#ueber-uns">Über uns</a>
+    <a href="#kontakt">Kontakt</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg"><img src="assets/hero.jpg" alt="Ausgebautes Nutzfahrzeug von kotec mit Modul-System-Regalen"></div>
+    <div class="wrap">
+      <div class="hero-content">
+        <div class="hero-eyebrow">Kotec · Wermelskirchen</div>
+        <h1>Wir machen<br>Ihre Werkstatt <em>mobil</em>.</h1>
+        <p>Fahrzeugeinrichtungen, Modul-Systeme und Service rund ums Nutzfahrzeug – seit über 20&nbsp;Jahren Partner von Handwerk, Handel und Kommunen.</p>
+        <div class="hero-actions">
+          <a href="#leistungen" class="btn btn-primary">Unsere Leistungen</a>
+          <a href="#kontakt" class="btn btn-ghost">Kontakt aufnehmen</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><b>2001</b><span>Gegründet</span></div>
+          <div class="stat"><b>ISO 9001</b><span>Zertifizierte Lieferanten</span></div>
+          <div class="stat"><b>5 Jahre</b><span>Installationsgarantie</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LEISTUNGEN -->
+  <section id="leistungen">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow">Leistungen · L.01–06</div>
+        <h2>Alles aus einer Hand für Ihr Nutzfahrzeug</h2>
+        <p>Von der ersten Planung bis zur laufenden Betreuung Ihrer Flotte – wir begleiten Ihr Fahrzeug durch seinen gesamten Einsatz.</p>
+      </div>
+
+      <div class="grid reveal">
+        <div class="card">
+          <div class="card-code">L.01</div>
+          <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="9" width="14" height="8" rx="1"/><path d="M17 12h3l1 2v3h-4"/><circle cx="7" cy="19" r="1.6"/><circle cx="17.5" cy="19" r="1.6"/></svg></div>
+          <h3>Fahrzeugeinrichtungen</h3>
+          <p>Regale, Schubladen und Halterungen, passgenau auf Ihr Fahrzeug und Ihr Gewerk abgestimmt.</p>
+        </div>
+        <div class="card">
+          <div class="card-code">L.02</div>
+          <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8"/><path d="M12 4v8l5 3"/></svg></div>
+          <h3>Flottenmanagement</h3>
+          <p>Einheitliche Standards und Prozesse für den gesamten Fuhrpark – wartungsarm und wirtschaftlich.</p>
+        </div>
+        <div class="card">
+          <div class="card-code">L.03</div>
+          <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="7" width="18" height="12" rx="1"/><path d="M3 11h18M8 7V5h8v2"/></svg></div>
+          <h3>Paketdienstfahrzeuge</h3>
+          <p>Ausbaulösungen für hohen Zustellaufwand: robust, effizient und auf schnelle Zugriffe ausgelegt.</p>
+        </div>
+        <div class="card">
+          <div class="card-code">L.04</div>
+          <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="4" width="7" height="7" rx="1"/><rect x="4" y="13" width="7" height="7" rx="1"/><rect x="13" y="13" width="7" height="7" rx="1"/></svg></div>
+          <h3>Modul-Connect</h3>
+          <p>Unser Baukastensystem verbindet Komponenten flexibel – heute passend, morgen erweiterbar.</p>
+        </div>
+        <div class="card">
+          <div class="card-code">L.05</div>
+          <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 21l3-9 9-9 6 6-9 9-9 3z"/><path d="M14 4l6 6"/></svg></div>
+          <h3>Betriebseinrichtungen</h3>
+          <p>Werkstatt- und Lagerausstattung, die zu Ihren betrieblichen Abläufen vor Ort passt.</p>
+        </div>
+        <div class="card">
+          <div class="card-code">L.06</div>
+          <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 19V6a2 2 0 0 1 2-2h11l3 3v12"/><path d="M8 8h7M8 12h7M8 16h4"/></svg></div>
+          <h3>Seminare und Richtlinien</h3>
+          <p>Schulungen zu Ladungssicherung und Normen – praxisnah vermittelt für Ihr Team.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUKTE -->
+  <section id="produkte" class="section-dark">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow">Produkte · P.01–07</div>
+        <h2>Komponenten, die sich bewähren</h2>
+        <p>Unser Produktprogramm folgt dem Baukastenprinzip – jede Komponente lässt sich frei kombinieren und bei Bedarf erweitern.</p>
+      </div>
+
+      <div class="grid reveal">
+        <div class="card">
+          <div class="card-photo"><img src="assets/prod-dachtraeger.jpg" alt="Dachträgersystem für Nutzfahrzeuge"></div>
+          <div class="card-code">P.01</div>
+          <h3>Dachträger- &amp; Glass Rack-Systeme</h3>
+          <p>Sichere Transportlösungen für Leitern, Rohre und Glasplatten auf dem Fahrzeugdach.</p>
+        </div>
+        <div class="card">
+          <div class="card-photo"><img src="assets/prod-innenverkleidung.jpg" alt="Innenverkleidung eines Fahrzeugladeraums"></div>
+          <div class="card-code">P.02</div>
+          <h3>Innenverkleidung</h3>
+          <p>Robuste Wand- und Bodenverkleidungen, die Ihr Fahrzeug von innen schützen.</p>
+        </div>
+        <div class="card">
+          <div class="card-photo"><img src="assets/prod-modulsystem.jpg" alt="Modul-System Regale im Laderaum"></div>
+          <div class="card-code">P.03</div>
+          <h3>Modul-System</h3>
+          <p>Unser flexibles Regal- und Schrankprogramm – der Kern jeder Fahrzeugeinrichtung.</p>
+        </div>
+        <div class="card">
+          <div class="card-photo"><img src="assets/prod-sortimo.jpg" alt="Sortimo Schubladenschrank im Fahrzeug"></div>
+          <div class="card-code">P.04</div>
+          <h3>Sortimo</h3>
+          <p>Markenqualität für Werkzeug- und Materialorganisation im Fahrzeug.</p>
+        </div>
+        <div class="card">
+          <div class="card-photo"><img src="assets/prod-transportsicherung.jpg" alt="Zurrschienensystem zur Ladungssicherung"></div>
+          <div class="card-code">P.05</div>
+          <h3>Transportsicherungen</h3>
+          <p>Zurrsysteme und Sicherungselemente, die Ladung zuverlässig am Platz halten.</p>
+        </div>
+        <div class="card">
+          <div class="card-code">P.06</div>
+          <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="14" width="18" height="6" rx="1"/><path d="M6 14V9a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v5"/></svg></div>
+          <h3>Unterflursysteme</h3>
+          <p>Raumsparende Staulösungen unter der Ladefläche – ungenutzten Raum sinnvoll nutzen.</p>
+        </div>
+        <div class="card">
+          <div class="card-code">P.07</div>
+          <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg></div>
+          <h3>Zubehör</h3>
+          <p>Ergänzende Kleinteile und Anbauten, die Ihre Einrichtung im Alltag komplettieren.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REFERENZEN / GALERIE -->
+  <section id="referenzen">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow">Referenzen</div>
+        <h2>Eingebaut, erprobt, im Einsatz</h2>
+        <p>Ein Ausschnitt realisierter Fahrzeugeinrichtungen – vom Servicefahrzeug bis zum kommunalen Sonderaufbau.</p>
+      </div>
+
+      <div class="gallery-grid reveal">
+        <a class="g1" href="assets/gallery-01.jpg" target="_blank" rel="noopener"><img src="assets/gallery-01.jpg" alt="Regalsystem im Laderaum, beidseitig ausgebaut"></a>
+        <a class="g2" href="assets/gallery-02.jpg" target="_blank" rel="noopener"><img src="assets/gallery-02.jpg" alt="Schubladenschrank mit kotec-Kennzeichnung"></a>
+        <a class="g3" href="assets/gallery-03.jpg" target="_blank" rel="noopener"><img src="assets/gallery-03.jpg" alt="Werkbank mit Sortimo-Boxen im Fahrzeug"></a>
+        <a class="g4" href="assets/gallery-04.jpg" target="_blank" rel="noopener"><img src="assets/gallery-04.jpg" alt="Dachstauraum mit kotec-Fahrzeugeinrichtungen-Schild"></a>
+        <a class="g5" href="assets/gallery-05.jpg" target="_blank" rel="noopener"><img src="assets/gallery-05.jpg" alt="Ausgebautes Kommunalfahrzeug"></a>
+        <a class="g6" href="assets/gallery-06.jpg" target="_blank" rel="noopener"><img src="assets/gallery-06.jpg" alt="Sonderausbau mit Werkzeugablage"></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABLAUF -->
+  <section class="section-dark">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow">Ablauf</div>
+        <h2>Von der Beratung bis zum fertigen Fahrzeug</h2>
+        <p>Vier Schritte, ein Ansprechpartner – wir begleiten Ihr Projekt von der ersten Idee bis über die Übergabe hinaus.</p>
+      </div>
+
+      <div class="process-grid reveal">
+        <div class="process-step">
+          <span class="process-num">01 · Beratung</span>
+          <h3>Bedarfsanalyse vor Ort</h3>
+          <p>Jede Berufsgruppe hat andere Anforderungen. Wir beraten individuell, gerne direkt bei Ihnen mit unserem Vorführfahrzeug.</p>
+        </div>
+        <div class="process-step">
+          <span class="process-num">02 · Planung</span>
+          <h3>Einrichtung in 3D</h3>
+          <p>Wir planen Ihre Einrichtung in 3D-Ansicht – für optimales Ladevolumen, kurze Wege und hohe Sicherheit. Änderungen sind jederzeit möglich.</p>
+        </div>
+        <div class="process-step">
+          <span class="process-num">03 · Montage</span>
+          <h3>Termingerecht verbaut</h3>
+          <p>Montage in unseren Hallen in Wermelskirchen, bei Ihnen vor Ort oder beim Autohaus Ihrer Wahl – inklusive Hol- und Bringservice.</p>
+        </div>
+        <div class="process-step">
+          <span class="process-num">04 · Service</span>
+          <h3>Auch nach der Übergabe</h3>
+          <p>3 Jahre Herstellergarantie, 5 Jahre Installationsgarantie – und Unterstützung bei technischen Fragen, auch danach.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ÜBER UNS -->
+  <section id="ueber-uns">
+    <div class="wrap about-grid">
+      <div class="reveal">
+        <div class="about-photo"><img src="assets/about-workshop.jpg" alt="Ausbau eines Pritschenfahrzeugs bei kotec"></div>
+        <div class="eyebrow">Über uns</div>
+        <h2 style="font-size:clamp(28px,3.6vw,40px); margin-bottom:24px;">Aus Wermelskirchen, für Ihre Werkstatt</h2>
+        <div class="about-copy">
+          <p>Kotec entstand aus der Firma Kollmann Fahrzeugeinrichtungen, die das Unternehmen 2001 von der Firma I. Paul übernahm und seither konsequent auf Qualität und Service setzt.</p>
+          <p>Aus reinen Fahrzeugeinrichtungen ist über die Jahre ein umfassendes Angebot rund ums Nutzfahrzeug geworden: Um- und Ausbauten, Sonderanfertigungen, Pritschenausbauten, Be- und Entlüftungssysteme, Innenverkleidungen sowie Ladungssicherung – geplant mit modernen Mitteln und detaillierten Angeboten.</p>
+          <p>Heute sind wir ein gefragter Partner für Automobilhändler, Kommunalbetriebe, Mittelstand und Handwerk.</p>
+        </div>
+
+        <div class="badge-row">
+          <span class="badge">ISO 9001 zertifiziert</span>
+          <span class="badge">TÜV / GS geprüfte Produkte</span>
+          <span class="badge">Crashgetestete Systeme</span>
+          <span class="badge">3 Jahre Herstellergarantie</span>
+        </div>
+      </div>
+
+      <div class="reveal">
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-year">2001</div>
+            <h3>Übernahme von I. Paul</h3>
+            <p>Kollmann Fahrzeugeinrichtungen übernimmt das Unternehmen und richtet den Fokus neu auf Qualität und Service.</p>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-year">2001 – 2008</div>
+            <h3>Sortiment wächst mit dem Kundenstamm</h3>
+            <p>Aus Fahrzeugeinrichtungen wird ein Komplettangebot: Sonderbauten, Belüftung, Innenverkleidung, Ladungssicherung.</p>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-year">2008</div>
+            <h3>Neubau in Wermelskirchen</h3>
+            <p>Der neue Standort schafft Kapazität für den wachsenden Kundenanspruch – bis heute unser Zuhause.</p>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-year">Heute</div>
+            <h3>Partner für Handel, Kommune und Handwerk</h3>
+            <p>Das Baukastensystem unserer Lieferanten erleichtert Handwerkern und Servicetechnikern täglich die Arbeit vor Ort.</p>
+          </div>
+        </div>
+
+        <div class="team-row">
+          <div class="team-card">
+            <div class="role">Geschäftsführung</div>
+            <h3>Fabian Kollmann</h3>
+            <a href="mailto:fabian.kollmann@fako-mobil.de">fabian.kollmann@fako-mobil.de</a>
+          </div>
+          <div class="team-card">
+            <div class="role">Vertrieb &amp; Verwaltung</div>
+            <h3>Claudia Strobel</h3>
+            <a href="mailto:claudia.strobel@fako-mobil.de">claudia.strobel@fako-mobil.de</a>
+          </div>
+          <div class="team-card">
+            <div class="role">Technik &amp; Installation</div>
+            <h3>Christian Fabricius</h3>
+            <a href="mailto:christian.fabricius@fako-mobil.de">christian.fabricius@fako-mobil.de</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- KONTAKT -->
+  <section id="kontakt">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow">Kontakt</div>
+        <h2>Sprechen wir über Ihr Fahrzeug</h2>
+        <p>Ob Neuausstattung, Erweiterung oder Beratung zum Modul-System – wir freuen uns auf Ihre Anfrage.</p>
+      </div>
+
+      <div class="contact-wrap reveal">
+        <div class="contact-panel">
+          <h3>Kollmann Fahrzeugeinrichtungen</h3>
+          <div class="contact-line">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.4"/></svg>
+            <div>Kolfhausen 9<br>42929 Wermelskirchen</div>
+          </div>
+          <div class="contact-line">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 5h4l2 5-2.5 1.5a11 11 0 0 0 5 5L14 14l5 2v4a1 1 0 0 1-1 1C9.5 21 3 14.5 3 6a1 1 0 0 1 1-1z"/></svg>
+            <div>Tel: <a href="tel:+492196889870">+49 (0) 2196 88 98 70</a><br>Fax: +49 (0) 2196 88 98 71</div>
+          </div>
+          <div class="contact-line">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 6l9 7 9-7"/></svg>
+            <div><a href="mailto:info@kotec-kft.de">info@kotec-kft.de</a></div>
+          </div>
+          <div class="contact-line">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+            <div>Mo – Fr, 7:30 – 16:30 Uhr</div>
+          </div>
+        </div>
+
+        <div class="contact-panel cta">
+          <h3>Bereit für Ihre Werkstatt auf Rädern?</h3>
+          <p>Schildern Sie uns kurz Ihr Vorhaben – wir melden uns mit einer unverbindlichen Einschätzung und beraten Sie gerne auch bei Ihnen vor Ort.</p>
+          <a href="mailto:info@kotec-kft.de" class="btn">E-Mail schreiben →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-logo">
+        <span class="chip"><img src="assets/logo.svg" alt="kotec Logo"></span>
+        <span>Fahrzeugeinrichtungen &amp; Service</span>
+      </div>
+      <div class="footer-nav">
+        <a href="#leistungen">Leistungen</a>
+        <a href="#produkte">Produkte</a>
+        <a href="#referenzen">Referenzen</a>
+        <a href="#ueber-uns">Über uns</a>
+        <a href="#kontakt">Kontakt</a>
+      </div>
+      <div class="footer-social">
+        <a href="https://www.facebook.com/Kotec-kft-108113417272305/" aria-label="Facebook" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-7.5H16l.5-3h-3V8.2c0-.9.25-1.5 1.55-1.5H16.6V4.3C16.3 4.25 15.3 4.15 14.2 4.15c-2.3 0-3.9 1.4-3.9 4V10.5H7.8v3h2.5V21h3.2z"/></svg>
+        </a>
+        <a href="https://www.instagram.com/kotec_kft/" aria-label="Instagram" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><circle cx="12" cy="12" r="3.6"/><circle cx="17" cy="7" r="0.8" fill="currentColor" stroke="none"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Kollmann Fahrzeugeinrichtungen – Fabian Kollmann</span>
+      <div style="display:flex; gap:20px;">
+        <a href="https://www.kotec-kft.de/datenschutz.html">Datenschutz</a>
+        <a href="https://www.kotec-kft.de/impressum.html">Impressum</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // mobile nav toggle
+  const burger = document.getElementById('burgerBtn');
+  const mobileNav = document.getElementById('mobileNav');
+  burger.addEventListener('click', () => mobileNav.classList.toggle('open'));
+  mobileNav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileNav.classList.remove('open')));
+
+  // scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        entry.target.classList.add('in');
+        io.unobserve(entry.target);
+      }
+    });
+  }, {threshold:0.12});
+  revealEls.forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
