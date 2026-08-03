@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Impressum | KoTec – Kollmann Fahrzeugeinrichtungen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#132038;--steel:#5B6168;--steel-light:#AAB1B8;
+    --paper:#F2F0EA;--ink:#141719;--red:#C6362A;
+    --font-display:'Big Shoulders Display', sans-serif;
+    --font-body:'Inter', sans-serif;
+    --font-mono:'JetBrains Mono', monospace;
+    --maxw:720px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:var(--font-body);color:var(--ink);background:var(--paper);line-height:1.6;}
+  a{color:var(--red);text-decoration:none;}
+  a:hover{text-decoration:underline;}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px;}
+  header{background:var(--navy);padding:26px 0;}
+  header .wrap{display:flex;justify-content:space-between;align-items:center;max-width:1200px;}
+  .logo{font-family:var(--font-display);font-weight:800;font-size:1.4rem;color:#fff;}
+  .logo span{color:var(--steel-light);}
+  header nav a{color:var(--steel-light);font-size:0.9rem;font-weight:600;}
+  header nav a:hover{color:#fff;text-decoration:none;}
+  main{padding:70px 0 90px;}
+  h1{font-family:var(--font-display);font-weight:800;text-transform:uppercase;font-size:clamp(1.8rem,4vw,2.6rem);color:var(--navy);margin-bottom:36px;}
+  h2{font-family:var(--font-body);font-weight:700;font-size:1.05rem;color:var(--navy);margin:30px 0 8px;border-left:3px solid var(--red);padding-left:12px;}
+  p{color:#33383d;font-size:0.96rem;margin-bottom:6px;}
+  .todo{
+    background:#fff3ee;border:1px dashed var(--red);color:var(--red);
+    font-family:var(--font-mono);font-size:0.82rem;padding:10px 14px;margin:8px 0 4px;
+  }
+  footer{background:#0F1A2C;color:var(--steel-light);padding:30px 0;text-align:center;font-size:0.82rem;}
+  footer a{color:var(--steel-light);margin:0 10px;}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a href="index.html" class="logo">Ko<span>Tec</span></a>
+    <nav><a href="index.html">← Zur Startseite</a></nav>
+  </div>
+</header>
+<main class="wrap">
+  <h1>Impressum</h1>
+
+  <h2>Angaben gemäß § 5 TMG</h2>
+  <p>Kollmann Fahrzeugeinrichtungen</p>
+  <p>Inh. Fabian Kollmann</p>
+  <p>Kolfhausen 9</p>
+  <p>42929 Wermelskirchen</p>
+
+  <h2>Kontakt</h2>
+  <p>Telefon: +49 (0) 2196 88 98 70</p>
+  <p>Telefax: +49 (0) 2196 88 98 71</p>
+  <p>E-Mail: info@kotec-kft.de</p>
+
+  <h2>Umsatzsteuer-Identifikationsnummer</h2>
+  <div class="todo">TODO: USt-IdNr. gemäß § 27a Umsatzsteuergesetz ergänzen</div>
+
+  <h2>Handelsregister / Rechtsform</h2>
+  <div class="todo">TODO: Rechtsform angeben (z. B. Einzelunternehmen) und ggf. Handelsregister-Eintrag (Registergericht, Nummer)</div>
+
+  <h2>Verantwortlich für den Inhalt nach § 55 Abs. 2 RStV</h2>
+  <p>Fabian Kollmann, Kolfhausen 9, 42929 Wermelskirchen</p>
+
+  <h2>EU-Streitschlichtung</h2>
+  <p>Die Europäische Kommission stellt eine Plattform zur Online-Streitbeilegung (OS) bereit: <a href="https://ec.europa.eu/consumers/odr/" target="_blank" rel="noopener">ec.europa.eu/consumers/odr</a>.</p>
+
+  <p style="margin-top:40px;font-size:0.85rem;color:var(--steel);">Hinweis: Die beiden markierten Felder (USt-IdNr. und Handelsregister/Rechtsform) fehlten in den mir vorliegenden Unterlagen. Bitte vor Veröffentlichung ergänzen — ein Impressum ohne diese Pflichtangaben ist sonst abmahnfähig.</p>
+</main>
+<footer>
+  <div>© Fabian Kollmann — Kollmann Fahrzeugeinrichtungen</div>
+  <div><a href="index.html">Startseite</a> · <a href="agb.html">AGB</a> · <a href="datenschutz.html">Datenschutz</a></div>
+</footer>
+</body>
+</html>

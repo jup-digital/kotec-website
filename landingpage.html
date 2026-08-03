@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kostenlose Fahrzeugeinrichtungs-Beratung | KoTec Kollmann</title>
+<meta name="description" content="Regale, Schubladen und Modul-System nach Maß für Ihr Nutzfahrzeug – geplant in 3D, montiert in Wermelskirchen oder bei Ihnen vor Ort. Jetzt kostenlose Beratung anfragen.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#132038;--navy-2:#1c3357;--steel:#5B6168;--steel-light:#AAB1B8;
+    --paper:#F2F0EA;--paper-2:#E9E6DD;--ink:#141719;--red:#C6362A;--red-dark:#9E271E;--white:#fff;
+    --font-display:'Big Shoulders Display', sans-serif;
+    --font-body:'Inter', sans-serif;
+    --font-mono:'JetBrains Mono', monospace;
+    --maxw:1080px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{font-family:var(--font-body);color:var(--ink);background:var(--paper);line-height:1.55;-webkit-font-smoothing:antialiased;}
+  img,svg{display:block;max-width:100%;}
+  a{color:inherit;text-decoration:none;}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px;}
+  h1,h2,h3{font-family:var(--font-display);font-weight:800;text-transform:uppercase;letter-spacing:0.01em;line-height:1.04;}
+  a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--red);outline-offset:2px;}
+  @media (prefers-reduced-motion: reduce){*{animation-duration:0.001ms !important;transition-duration:0.001ms !important;}}
+
+  .pegboard{background-image:radial-gradient(circle at 1px 1px, rgba(255,255,255,0.10) 1.4px, transparent 1.6px);background-size:22px 22px;}
+
+  .eyebrow{
+    font-family:var(--font-mono);font-size:0.78rem;letter-spacing:0.14em;text-transform:uppercase;
+    color:var(--red);display:flex;align-items:center;gap:10px;margin-bottom:14px;font-weight:600;
+  }
+  .eyebrow::before{content:"";width:22px;height:2px;background:var(--red);display:inline-block;}
+
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;font-family:var(--font-mono);font-size:0.86rem;
+    font-weight:600;letter-spacing:0.03em;padding:15px 26px;border:none;cursor:pointer;
+    transition:transform .15s ease, background .15s ease;
+  }
+  .btn-red{background:var(--red);color:#fff;}
+  .btn-red:hover{background:var(--red-dark);transform:translateY(-1px);}
+
+  /* -------- top bar -------- */
+  .topbar{background:var(--navy);padding:16px 0;}
+  .topbar .wrap{display:flex;justify-content:space-between;align-items:center;}
+  .logo{font-family:var(--font-display);font-weight:800;font-size:1.4rem;color:#fff;}
+  .logo span{color:var(--steel-light);}
+  .topbar a.phone{
+    font-family:var(--font-mono);color:var(--steel-light);font-size:0.9rem;font-weight:600;
+  }
+  .topbar a.phone:hover{color:#fff;}
+
+  /* -------- hero -------- */
+  .hero{
+    background:
+      linear-gradient(180deg, rgba(19,32,56,0.94) 0%, rgba(28,51,87,0.94) 100%),
+      url('img/sprinter-nachtszene.jpg');
+    background-size:cover;
+    background-position:center 30%;
+    color:#fff;padding:70px 0 60px;
+  }
+  .hero .wrap{display:grid;grid-template-columns:1.1fr 0.9fr;gap:50px;align-items:center;}
+  .hero h1{font-size:clamp(2.1rem,4.6vw,3.5rem);margin-bottom:20px;}
+  .hero h1 span{color:var(--red);}
+  .hero p.lead{color:var(--steel-light);font-size:1.05rem;max-width:480px;margin-bottom:28px;}
+  .trust-row{display:flex;gap:22px;flex-wrap:wrap;margin-top:34px;}
+  .trust-row div{font-family:var(--font-mono);font-size:0.78rem;color:var(--steel-light);}
+  .trust-row strong{display:block;font-family:var(--font-display);font-size:1.5rem;color:#fff;font-weight:800;}
+
+  .lead-card{
+    background:#fff;color:var(--ink);padding:34px 32px;border-top:5px solid var(--red);
+  }
+  .lead-card h2{
+    font-family:var(--font-body);text-transform:none;font-weight:700;font-size:1.25rem;
+    color:var(--navy);margin-bottom:6px;letter-spacing:0;
+  }
+  .lead-card .sub{color:var(--steel);font-size:0.9rem;margin-bottom:20px;}
+  .field{margin-bottom:14px;}
+  .field label{
+    display:block;font-family:var(--font-mono);font-size:0.7rem;text-transform:uppercase;
+    letter-spacing:0.04em;color:var(--steel);margin-bottom:6px;
+  }
+  .field input, .field select, .field textarea{
+    width:100%;border:1px solid #D6D3C9;padding:12px 14px;font-family:var(--font-body);
+    font-size:0.95rem;background:var(--paper);
+  }
+  .field textarea{min-height:70px;resize:vertical;}
+  .lead-card .btn{width:100%;justify-content:center;margin-top:6px;}
+  .microcopy{font-size:0.76rem;color:var(--steel);text-align:center;margin-top:12px;}
+
+  /* -------- logos / social proof strip -------- */
+  .proof{background:var(--paper-2);padding:26px 0;border-bottom:1px solid #DEDACF;}
+  .proof .wrap{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;}
+  .proof-item{
+    font-family:var(--font-mono);font-size:0.8rem;color:var(--steel);text-transform:uppercase;
+    letter-spacing:0.03em;
+  }
+
+  /* -------- pains / benefits -------- */
+  .benefits{padding:90px 0 70px;}
+  .section-head{max-width:640px;margin:0 auto 50px;text-align:center;}
+  .section-head .eyebrow{justify-content:center;}
+  .section-head h2{font-size:clamp(1.8rem,3.4vw,2.5rem);color:var(--navy);}
+  .section-head p{color:var(--steel);font-size:1.02rem;margin-top:14px;}
+
+  .benefit-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--steel-light);border:1px solid var(--steel-light);}
+  .benefit-card{background:#fff;padding:30px 26px;}
+  .benefit-card .num{font-family:var(--font-mono);color:var(--red);font-size:0.85rem;}
+  .benefit-card h3{
+    font-family:var(--font-body);text-transform:none;font-weight:700;font-size:1.08rem;
+    color:var(--navy);margin:12px 0 8px;letter-spacing:0;
+  }
+  .benefit-card p{color:var(--steel);font-size:0.92rem;}
+
+  /* -------- process -------- */
+  .process{background:var(--navy);color:#fff;padding:90px 0;}
+  .process .section-head h2{color:#fff;}
+  .process .section-head p{color:var(--steel-light);}
+  .process-row{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid rgba(255,255,255,0.16);}
+  .process-step{padding:26px 22px 30px;border-right:1px solid rgba(255,255,255,0.16);}
+  .process-step:last-child{border-right:none;}
+  .process-step .idx{font-family:var(--font-mono);color:var(--red);font-size:0.85rem;}
+  .process-step h3{
+    font-family:var(--font-body);text-transform:none;font-weight:700;font-size:1.05rem;
+    margin:10px 0 8px;letter-spacing:0;
+  }
+  .process-step p{color:var(--steel-light);font-size:0.9rem;}
+
+  /* -------- stats -------- */
+  .zahlen{background:var(--red);color:#fff;padding:54px 0;}
+  .zahlen .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;}
+  .zahlen .item{border-left:1px solid rgba(255,255,255,0.35);padding-left:20px;}
+  .zahlen .item:first-child{border-left:none;padding-left:0;}
+  .zahlen .num{font-family:var(--font-display);font-weight:800;font-size:2.1rem;display:block;}
+  .zahlen .lab{font-family:var(--font-mono);font-size:0.72rem;letter-spacing:0.03em;text-transform:uppercase;opacity:0.92;}
+
+  /* -------- gallery -------- */
+  .gallery{padding:0 0 90px;background:var(--paper);}
+  .gallery-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;grid-template-rows:auto auto;gap:6px;}
+  .gallery-grid a{display:block;overflow:hidden;position:relative;}
+  .gallery-grid img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s ease;}
+  .gallery-grid a:hover img{transform:scale(1.05);}
+  .g-tall{grid-row:span 2;}
+  .gallery-cap{
+    position:absolute;left:0;right:0;bottom:0;padding:10px 14px;
+    background:linear-gradient(0deg, rgba(19,32,56,0.85), transparent);
+    color:#fff;font-family:var(--font-mono);font-size:0.72rem;letter-spacing:0.03em;
+  }
+
+  /* -------- faq -------- */
+  .faq{padding:90px 0;background:var(--paper);}
+  .faq-item{border-bottom:1px solid #DEDACF;padding:20px 0;}
+  .faq-item summary{
+    cursor:pointer;font-weight:700;color:var(--navy);font-size:1.02rem;list-style:none;
+    display:flex;justify-content:space-between;align-items:center;
+  }
+  .faq-item summary::after{content:"+";color:var(--red);font-family:var(--font-display);font-size:1.3rem;}
+  .faq-item[open] summary::after{content:"–";}
+  .faq-item p{color:var(--steel);margin-top:12px;font-size:0.95rem;max-width:640px;}
+
+  /* -------- final cta -------- */
+  .final-cta{background:var(--navy-2);color:#fff;padding:80px 0;text-align:center;}
+  .final-cta h2{font-size:clamp(1.8rem,3.6vw,2.6rem);margin-bottom:18px;}
+  .final-cta p{color:var(--steel-light);margin-bottom:30px;max-width:480px;margin-left:auto;margin-right:auto;}
+
+  footer{background:#0F1A2C;color:var(--steel-light);padding:34px 0;text-align:center;font-size:0.82rem;}
+
+  @media (max-width:900px){
+    .hero .wrap{grid-template-columns:1fr;}
+    .benefit-grid{grid-template-columns:1fr 1fr;}
+    .process-row{grid-template-columns:1fr 1fr;}
+    .zahlen .wrap{grid-template-columns:1fr 1fr;gap:26px;}
+    .zahlen .item:nth-child(odd){border-left:none;padding-left:0;}
+  }
+  @media (max-width:560px){
+    .benefit-grid{grid-template-columns:1fr;}
+    .process-row{grid-template-columns:1fr;}
+    .process-step{border-right:none;border-bottom:1px solid rgba(255,255,255,0.16);}
+    .zahlen .wrap{grid-template-columns:1fr;}
+    .zahlen .item{border-left:none;padding-left:0;}
+    .gallery-grid{grid-template-columns:1fr 1fr;}
+    .g-tall{grid-row:auto;grid-column:span 2;height:220px;}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <a href="index.html" class="logo">Ko<span>Tec</span></a>
+    <a href="tel:+492196889870" class="phone">📞 +49 (0) 2196 88 98 70</a>
+  </div>
+</div>
+
+<!-- HERO + LEAD FORM -->
+<section class="hero pegboard">
+  <div class="wrap">
+    <div class="hero-copy">
+      <p class="eyebrow">Kostenlose Erstberatung</p>
+      <h1>Ihr Nutzfahrzeug.<br>Endlich <span>ordentlich</span> eingerichtet.</h1>
+      <p class="lead">Regale, Schubladen und Werkzeugtafeln nach Maß – geplant in 3D, montiert in Wermelskirchen oder bei Ihnen vor Ort. Fordern Sie jetzt Ihr unverbindliches Angebot an.</p>
+      <div class="trust-row">
+        <div><strong>2001</strong>Seit über 20 Jahren</div>
+        <div><strong>ISO 9001</strong>Zertifiziert</div>
+        <div><strong>3+5 J.</strong>Garantie</div>
+      </div>
+    </div>
+
+    <div class="lead-card">
+      <h2>Jetzt Angebot anfragen</h2>
+      <p class="sub">Antwort innerhalb von 1–2 Werktagen.</p>
+      <form onsubmit="event.preventDefault(); alert('Danke! Diese Demo-Landingpage versendet noch keine Formulare – das übernehmen wir bei der Anbindung ans Live-System.');">
+        <div class="field">
+          <label for="name">Name</label>
+          <input type="text" id="name" placeholder="Ihr Name" required>
+        </div>
+        <div class="field">
+          <label for="tel">Telefon</label>
+          <input type="tel" id="tel" placeholder="Für Rückruf" required>
+        </div>
+        <div class="field">
+          <label for="fahrzeug">Fahrzeugtyp</label>
+          <input type="text" id="fahrzeug" placeholder="z. B. VW Crafter, Mercedes Sprinter …">
+        </div>
+        <div class="field">
+          <label for="branche">Branche</label>
+          <select id="branche">
+            <option>Handwerk / Bau</option>
+            <option>Elektro / Sanitär / Heizung</option>
+            <option>Paketdienst / Logistik</option>
+            <option>Kommunalbetrieb</option>
+            <option>Sonstiges</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-red">Kostenlos beraten lassen →</button>
+      </form>
+      <p class="microcopy">Keine Verpflichtung. Kein Spam.</p>
+    </div>
+  </div>
+</section>
+
+<div class="proof">
+  <div class="wrap">
+    <span class="proof-item">Fachhändler Sortimo</span>
+    <span class="proof-item">Modul-System Service-Center</span>
+    <span class="proof-item">Automobilhändler · Kommunalbetriebe · Handwerk</span>
+  </div>
+</div>
+
+<!-- BENEFITS -->
+<section class="benefits">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Warum KoTec</p>
+      <h2>Ordnung, die sich rechnet</h2>
+      <p>Eine gute Fahrzeugeinrichtung spart jeden Tag Zeit auf der Baustelle – und schützt Werkzeug wie Fahrzeug.</p>
+    </div>
+    <div class="benefit-grid">
+      <div class="benefit-card">
+        <span class="num">01</span>
+        <h3>Bis zu 50 % mehr Ladefläche</h3>
+        <p>Durchdachte Module nutzen jeden Zentimeter Ihres Laderaums – statt Kisten stapeln.</p>
+      </div>
+      <div class="benefit-card">
+        <span class="num">02</span>
+        <h3>120 kg Traglast pro Regal</h3>
+        <p>Robuste Systeme, die auch schwere Ausrüstung sicher und geordnet transportieren.</p>
+      </div>
+      <div class="benefit-card">
+        <span class="num">03</span>
+        <h3>Crash-getestet</h3>
+        <p>Konstruktionen geprüft im Cars Safety Center – Sicherheit, die im Ernstfall zählt.</p>
+      </div>
+      <div class="benefit-card">
+        <span class="num">04</span>
+        <h3>Hol- und Bringservice</h3>
+        <p>Wir montieren in Wermelskirchen, bei Ihnen vor Ort oder holen Ihr Fahrzeug ab.</p>
+      </div>
+      <div class="benefit-card">
+        <span class="num">05</span>
+        <h3>3D-Planung inklusive</h3>
+        <p>Sie sehen Ihre Einrichtung vorab in 3D – anpassbar, wenn sich Ihr Bedarf ändert.</p>
+      </div>
+      <div class="benefit-card">
+        <span class="num">06</span>
+        <h3>3 + 5 Jahre Garantie</h3>
+        <p>Herstellergarantie plus Installationsgarantie auf alle fachmännisch verbauten Systeme.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">So einfach geht's</p>
+      <h2>In vier Schritten zur fertigen Einrichtung</h2>
+    </div>
+    <div class="process-row">
+      <div class="process-step">
+        <span class="idx">01</span>
+        <h3>Formular absenden</h3>
+        <p>Kurz Fahrzeug und Bedarf beschreiben – dauert unter 2 Minuten.</p>
+      </div>
+      <div class="process-step">
+        <span class="idx">02</span>
+        <h3>Beratungsgespräch</h3>
+        <p>Wir rufen zurück und erstellen eine individuelle Bedarfsanalyse.</p>
+      </div>
+      <div class="process-step">
+        <span class="idx">03</span>
+        <h3>3D-Angebot</h3>
+        <p>Sie erhalten einen visualisierten Vorschlag inklusive Festpreis.</p>
+      </div>
+      <div class="process-step">
+        <span class="idx">04</span>
+        <h3>Termingerechte Montage</h3>
+        <p>In unseren Hallen, bei Ihnen vor Ort oder per Hol- und Bringservice.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="zahlen">
+  <div class="wrap">
+    <div class="item"><span class="num">2001</span><span class="lab">gegründet in Wermelskirchen</span></div>
+    <div class="item"><span class="num">50 %</span><span class="lab">mehr Ladefläche möglich</span></div>
+    <div class="item"><span class="num">120 kg</span><span class="lab">Traglast pro Regal</span></div>
+    <div class="item"><span class="num">3+5 J.</span><span class="lab">Garantie auf Montage</span></div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Referenzen</p>
+      <h2>Einblicke in unsere Arbeit</h2>
+      <p>Echte Einbauten aus unserer Werkstatt in Wermelskirchen.</p>
+    </div>
+    <div class="gallery-grid">
+      <a href="img/hero-einrichtung.jpg" target="_blank" class="g-tall">
+        <img src="img/hero-einrichtung.jpg" alt="Komplette Fahrzeugeinrichtung mit Regalen und Schubladen">
+        <span class="gallery-cap">Komplettausbau mit Regalsystem</span>
+      </a>
+      <a href="img/drawer-detail.jpg" target="_blank">
+        <img src="img/drawer-detail.jpg" alt="Schubladenblock im Detail">
+        <span class="gallery-cap">Schubladenblock im Detail</span>
+      </a>
+      <a href="img/fiorino-einrichtung.jpg" target="_blank">
+        <img src="img/fiorino-einrichtung.jpg" alt="Fahrzeugeinrichtung im Fiat Fiorino">
+        <span class="gallery-cap">Kompakteinrichtung, Fiat Fiorino</span>
+      </a>
+      <a href="img/red-transporter.jpg" target="_blank">
+        <img src="img/red-transporter.jpg" alt="Regalsystem in einem roten Transporter">
+        <span class="gallery-cap">Regalsystem im Transporter</span>
+      </a>
+      <a href="img/vorfuehrfahrzeug.jpg" target="_blank">
+        <img src="img/vorfuehrfahrzeug.jpg" alt="Unser Vorführfahrzeug">
+        <span class="gallery-cap">Unser Vorführfahrzeug</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Häufige Fragen</p>
+      <h2>Bevor Sie anfragen</h2>
+    </div>
+    <details class="faq-item" open>
+      <summary>Für welche Fahrzeuge bauen Sie Einrichtungen?</summary>
+      <p>Vom Kleintransporter (z. B. Fiat Fiorino) über Kastenwagen bis zum Pritschenfahrzeug und Werkstattcontainer – wir passen jedes System an Ihr Fahrzeug an.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Wie läuft die Beratung ab?</summary>
+      <p>Nach Ihrer Anfrage melden wir uns und besprechen Ihren Bedarf. Auf Wunsch besuchen wir Sie mit unserem Vorführfahrzeug direkt vor Ort.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Kann ich eine bestehende Einrichtung erweitern lassen?</summary>
+      <p>Ja – als Modul-System-Service-Center überarbeiten und erweitern wir auch bereits bestehende Einrichtungen nach Ihrem Bedarf.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Was kostet eine individuelle Fahrzeugeinrichtung?</summary>
+      <p>Das hängt vom Fahrzeug und Ihren Anforderungen ab. Nach der Bedarfsanalyse erhalten Sie ein konkretes, unverbindliches Angebot.</p>
+    </details>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final-cta pegboard">
+  <div class="wrap">
+    <p class="eyebrow" style="justify-content:center;">Jetzt starten</p>
+    <h2>Bereit für Ordnung in Ihrem Fahrzeug?</h2>
+    <p>Kostenlos, unverbindlich und in wenigen Minuten ausgefüllt.</p>
+    <a href="#" onclick="document.querySelector('.lead-card').scrollIntoView({behavior:'smooth'}); document.getElementById('name').focus();" class="btn btn-red">Zum Anfrageformular ↑</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    © Fabian Kollmann — Kollmann Fahrzeugeinrichtungen · Kolfhausen 9, 42929 Wermelskirchen · <a href="tel:+492196889870" style="color:inherit;">+49 (0) 2196 88 98 70</a>
+  </div>
+</footer>
+
+</body>
+</html>
