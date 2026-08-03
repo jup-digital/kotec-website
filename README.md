@@ -1,26 +1,18 @@
-# KoTec Website – GitHub Pages
+# KoTec Website – Dark Animated
 
-Statische, responsive Landingpage für KoTec mit animiertem Hero, Blueprint-Übergängen, Kennzahlen, Leistungen, Referenzvideos und Prozess.
+Statische responsive Website für GitHub Pages.
 
-## Auf GitHub veröffentlichen
+## Veröffentlichung auf GitHub Pages
+1. Neues Repository erstellen.
+2. Alle Dateien aus diesem Ordner in die oberste Ebene des Repositories hochladen.
+3. In GitHub: **Settings → Pages → Deploy from a branch**.
+4. Branch `main`, Ordner `/root` auswählen und speichern.
 
-1. Neues Repository erstellen, z. B. `kotec-website`.
-2. Den **Inhalt dieses Ordners** hochladen (nicht den übergeordneten ZIP-Ordner).
-3. In GitHub: `Settings` → `Pages`.
-4. Unter `Build and deployment`: `Deploy from a branch` wählen.
-5. Branch `main`, Ordner `/ (root)` auswählen und speichern.
-6. Nach wenigen Minuten erscheint die GitHub-Pages-Adresse.
+## Hero-Animation
+Der Hero verwendet das echte Kundenvideo `assets/video/hero-workshop.mp4` als lautlosen Loop. Darüber liegen Verlauf, technisches Raster, Scanlinie und animierte Statusanzeige. Die zweite Videosequenz wird in der Referenzsektion verwendet, das Hochkantvideo in einer Detailkarte.
 
-## Vor dem Livegang ändern
-
-- E-Mail-Adresse im letzten CTA (`mailto:`) prüfen.
-- Impressum und Datenschutz mit echten Seiten verlinken.
-- Historische Angaben und Kennzahlen vom Kunden bestätigen lassen.
-- Nutzungsrechte der Bilder und Videos prüfen.
-
-## Dateien
-
-- `index.html` – Inhalt und Struktur
-- `styles.css` – Design und Responsive Layout
-- `script.js` – Animationen, Counter, Videos, Mobile-Menü
-- `assets/` – Logo, Bilder und Videos
+## Vor Livegang anpassen
+- E-Mail-Adresse und Kontaktdaten
+- Impressum / Datenschutz
+- endgültige Herstellerlogos und Nutzungsrechte
+- bestätigte Unternehmenszahlen und Historie
